@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A2Z Vocab Cue Cards</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            m3: {
+              primary: '#4F46E5',
+              primaryDark: '#818CF8',
+              surface: '#F8FAFC',
+              surfaceDark: '#0F172A',
+              card: '#FFFFFF',
+              cardDark: '#1E293B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth subtle fade/scale animation for rock-solid card toggle */
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.985) translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .card-animate-in {
+      animation: cardFadeIn 0.22s ease-out forwards;
+    }
+    /* Hide scrollbars cleanly inside card back */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Tap highlight removal for native Android feel */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Warm editorial gradient card inspired by the reference UI concept */
+    .luxury-card-bg {
+      background:
+        radial-gradient(circle at 85% 12%, rgba(251, 146, 60, 0.55) 0%, rgba(194, 65, 12, 0.28) 32%, transparent 62%),
+        radial-gradient(circle at 18% 88%, rgba(234, 88, 12, 0.65) 0%, rgba(124, 45, 18, 0.35) 38%, transparent 68%),
+        linear-gradient(155deg, #171210 0%, #2a1811 42%, #4a2515 72%, #1c1310 100%);
+    }
+    .luxury-card-alt {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(253, 186, 116, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 80% 82%, rgba(234, 88, 12, 0.5) 0%, rgba(124, 45, 18, 0.2) 40%, transparent 70%),
+        linear-gradient(145deg, #1c1614 0%, #312018 55%, #16110f 100%);
+    }
+    .glass-panel {
+      background: rgba(255, 247, 237, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 237, 213, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-[#F6EBE4] dark:bg-[#14100E] text-stone-900 dark:text-stone-100 font-sans min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- App Container (mobile-first, warm cream/peach backdrop like the concept image) -->
+  <div class="w-full max-w-md mx-auto min-h-screen flex flex-col bg-gradient-to-b from-[#FAF1EB] via-[#F7ECE5] to-[#F2E3D9] dark:from-[#1A1411] dark:via-[#16110E] dark:to-[#120E0C] shadow-2xl relative overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-[#FAF1EB]/85 dark:bg-[#1A1411]/85 backdrop-blur-md border-b border-stone-900/10 dark:border-amber-200/10 px-4 pt-4 pb-3">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-white dark:bg-stone-800 border border-stone-200/80 dark:border-stone-700 flex items-center justify-center text-stone-900 dark:text-amber-300 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base font-bold leading-tight tracking-tight text-stone-900 dark:text-white">A2Z Vocab Cue Cards</h1>
+            <p class="text-[11px] font-medium text-amber-800 dark:text-amber-400">Letter A • Root: ami / am</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Progress Badge -->
+          <span id="progressBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/80 text-stone-800 dark:bg-stone-800/90 dark:text-amber-200 border border-stone-900/10 dark:border-amber-200/20 shadow-sm">
+            0 / 8 Mastered
+          </span>
+          <!-- Dark/Light Mode Toggle -->
+          <button id="themeToggle" type="button" aria-label="Toggle dark mode" class="p-2 rounded-full bg-white/80 dark:bg-stone-800 text-stone-700 dark:text-amber-200 border border-stone-900/10 dark:border-stone-700 hover:bg-white dark:hover:bg-stone-700 transition active:scale-95">
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 bg-stone-900/10 dark:bg-stone-800 rounded-full overflow-hidden mb-3">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-amber-600 via-orange-500 to-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search word, root, meaning, or synonym..."
+          class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-white/80 dark:bg-stone-800/90 border border-stone-900/10 dark:border-stone-700/80 text-sm text-stone-900 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-600/40 transition shadow-sm"
+        />
+        <button id="clearSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- View Switcher Tabs -->
+    <nav class="px-4 pt-3 pb-2 bg-transparent">
+      <div class="grid grid-cols-3 p-1 rounded-2xl bg-stone-900/[0.06] dark:bg-stone-800/80 gap-1 border border-stone-900/5 dark:border-stone-700/50">
+        <button data-tab="study" class="tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition-all duration-200 bg-stone-900 text-amber-50 dark:bg-amber-100 dark:text-stone-900 shadow-sm">
+          Study Cards
+        </button>
+        <button data-tab="quiz" class="tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition-all duration-200 text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100">
+          Quick Quiz
+        </button>
+        <button data-tab="all" class="tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition-all duration-200 text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100">
+          All Words
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 px-4 pb-8 pt-2 flex flex-col">
+
+      <!-- STUDY CARDS VIEW -->
+      <section id="studyView" class="flex-1 flex flex-col">
+        <!-- Empty state when search matches nothing -->
+        <div id="studyEmptyState" class="hidden flex-1 flex flex-col items-center justify-center text-center py-12 px-4">
+          <div class="w-12 h-12 rounded-2xl bg-white dark:bg-stone-800 text-stone-500 flex items-center justify-center mb-3 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </div>
+          <p class="text-sm font-semibold text-stone-800 dark:text-stone-200 mb-1">No matching words</p>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Try clearing your search or searching another synonym or root.</p>
+        </div>
+
+        <div id="studyDeckContainer" class="flex-1 flex flex-col">
+          <!-- Counter & Status Pill -->
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <span id="cardCounter" class="text-xs font-semibold text-stone-600 dark:text-stone-400">1 of 8</span>
+            <span id="cardStatusBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-semibold"></span>
+          </div>
+
+          <!-- Layered Gradient Cue Card inspired by the UI concept -->
+          <div id="cardWrapper" class="w-full min-h-[430px] max-h-[64vh] rounded-[28px] luxury-card-bg text-amber-50 border border-white/15 shadow-2xl shadow-stone-900/30 overflow-y-auto no-scrollbar cursor-pointer select-none mb-4 flex flex-col relative">
+
+            <!-- FRONT FACE -->
+            <div id="cardFront" class="p-6 flex-1 flex flex-col justify-between min-h-[430px] card-animate-in">
+              <!-- Top Bar: White icon badge + Root badge -->
+              <div class="w-full flex items-center justify-between">
+                <div class="w-11 h-11 rounded-2xl bg-white text-stone-900 flex items-center justify-center shadow-lg">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-white/15 backdrop-blur-md text-amber-50 border border-white/20">
+                    ami / am
+                  </span>
+                  <span class="text-xs font-medium text-amber-100/70">A</span>
+                </div>
+              </div>
+
+              <!-- Center Editorial Typography -->
+              <div class="my-auto py-6 text-left">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-200/80 mb-2">Vocabulary Cue Card</p>
+                <h2 id="frontWord" class="text-4xl font-extrabold tracking-tight text-white mb-2 leading-tight">Amiable</h2>
+                <p id="frontSpellingNote" class="text-xs text-amber-100/75 hidden mb-3"></p>
+                <p class="text-xs text-amber-100/70 max-w-[26ch]">Tap to reveal meaning, root origin, nuances, references, and synonyms.</p>
+              </div>
+
+              <!-- Frosted Glass Bottom Panel inside the card -->
+              <div class="glass-panel rounded-2xl p-3 flex items-center justify-between gap-2">
+                <button
+                  id="pronounceBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition active:scale-95 border border-white/20"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                  </svg>
+                  Pronounce
+                </button>
+                <button
+                  id="flipToBackBtn"
+                  type="button"
+                  class="flex-1 py-2 px-4 rounded-full bg-white text-stone-900 hover:bg-amber-50 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 shadow-md"
+                >
+                  Show Details
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- BACK FACE -->
+            <div id="cardBack" class="hidden p-5 flex-1 flex flex-col card-animate-in">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/15">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-xl bg-white text-stone-900 flex items-center justify-center font-bold text-xs shadow">A</div>
+                  <div>
+                    <h3 id="backWord" class="text-lg font-bold text-white leading-tight">Amiable</h3>
+                  </div>
+                  <button id="backPronounceBtn" type="button" aria-label="Pronounce word" class="p-1.5 rounded-full bg-white/15 text-amber-50 hover:bg-white/25 transition active:scale-95 border border-white/15">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                  </button>
+                </div>
+                <button
+                  id="flipToFrontTopBtn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px] font-semibold transition active:scale-95 border border-white/20"
+                >
+                  Flip Back
+                </button>
+              </div>
+
+              <div class="space-y-2.5 text-left text-xs leading-relaxed flex-1">
+                <!-- Meaning -->
+                <div class="glass-panel p-3 rounded-2xl">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-0.5">Meaning</p>
+                  <p id="backMeaning" class="text-white font-medium"></p>
+                </div>
+
+                <!-- Root / Derived From -->
+                <div class="glass-panel p-3 rounded-2xl">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-orange-300 mb-0.5">Root / Derived From</p>
+                  <p id="backRoot" class="text-amber-50/90"></p>
+                </div>
+
+                <!-- Nuances & Usage -->
+                <div class="glass-panel p-3 rounded-2xl">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-amber-200 mb-0.5">Nuances & Usage</p>
+                  <p id="backNuances" class="text-amber-50/90"></p>
+                </div>
+
+                <!-- Historical / Cultural / Legal References (conditional) -->
+                <div id="backRefBox" class="hidden glass-panel p-3 rounded-2xl">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-sky-200 mb-0.5">Historical / Cultural / Legal Reference</p>
+                  <p id="backReferences" class="text-amber-50/90"></p>
+                </div>
+
+                <!-- Examples -->
+                <div class="p-3 rounded-2xl bg-black/35 border border-white/10">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-amber-200/70 mb-1">Example(s)</p>
+                  <ul id="backExamples" class="space-y-1 text-amber-50/90 italic"></ul>
+                </div>
+
+                <!-- Synonyms -->
+                <div class="pt-1">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5 px-1">Synonyms</p>
+                  <div id="backSynonyms" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Cross-References / Antonyms -->
+                <div id="backCrossBox" class="hidden glass-panel p-3 rounded-2xl">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-rose-200 mb-0.5">Antonyms & Cross-References</p>
+                  <p id="backCrossRef" class="text-amber-50/90"></p>
+                </div>
+              </div>
+
+              <button
+                id="flipToFrontBottomBtn"
+                type="button"
+                class="mt-4 w-full py-2.5 px-4 rounded-full bg-white text-stone-900 hover:bg-amber-50 text-xs font-bold transition active:scale-95 shadow-md"
+              >
+                Flip Back to Word
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons: Review Later / Mastered -->
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <button id="reviewBtn" type="button" class="py-3 px-4 rounded-2xl bg-white/80 hover:bg-white dark:bg-stone-800 dark:hover:bg-stone-700 text-amber-900 dark:text-amber-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 border border-amber-900/15 dark:border-amber-500/20 shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Review Later
+            </button>
+            <button id="masteredBtn" type="button" class="py-3 px-4 rounded-2xl bg-stone-900 hover:bg-stone-800 dark:bg-amber-200 dark:hover:bg-amber-100 text-amber-50 dark:text-stone-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow-md">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Got It / Mastered
+            </button>
+          </div>
+
+          <!-- Previous / Next Navigation -->
+          <div class="flex items-center justify-between gap-3">
+            <button id="prevBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-white/75 dark:bg-stone-800/80 border border-stone-900/10 dark:border-stone-700 text-stone-800 dark:text-stone-200 text-xs font-semibold flex items-center justify-center gap-1 hover:bg-white dark:hover:bg-stone-700 transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              Previous
+            </button>
+            <button id="nextBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-white/75 dark:bg-stone-800/80 border border-stone-900/10 dark:border-stone-700 text-stone-800 dark:text-stone-200 text-xs font-semibold flex items-center justify-center gap-1 hover:bg-white dark:hover:bg-stone-700 transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none">
+              Next
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <p class="text-center text-[10px] text-stone-500 dark:text-stone-400 mt-2">Tap card to flip • Use arrow keys or buttons to navigate</p>
+        </div>
+      </section>
+
+      <!-- QUICK QUIZ VIEW -->
+      <section id="quizView" class="hidden flex-1 flex flex-col">
+        <div id="quizContainer" class="flex-1 flex flex-col">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span id="quizProgress" class="text-xs font-semibold text-stone-600 dark:text-stone-400">Question 1 of 5</span>
+            <span id="quizScoreBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/80 text-stone-800 dark:bg-stone-800 dark:text-amber-300 border border-stone-900/10 dark:border-stone-700">Score: 0</span>
+          </div>
+
+          <div class="rounded-[28px] luxury-card-alt text-white border border-white/15 shadow-xl p-5 mb-4">
+            <span id="quizCategory" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/15 text-amber-200 border border-white/15 mb-3">Nuance Check</span>
+            <h3 id="quizQuestion" class="text-base font-bold text-white leading-snug mb-5"></h3>
+            <div id="quizOptions" class="space-y-2.5"></div>
+
+            <!-- Instant Feedback Box -->
+            <div id="quizFeedback" class="hidden mt-4 p-3.5 rounded-2xl text-xs leading-relaxed border"></div>
+          </div>
+
+          <button id="quizNextBtn" type="button" class="hidden w-full py-3.5 rounded-2xl bg-stone-900 hover:bg-stone-800 dark:bg-amber-200 dark:hover:bg-amber-100 text-amber-50 dark:text-stone-900 font-semibold text-sm shadow-md transition active:scale-95">
+            Next Question
+          </button>
+        </div>
+
+        <!-- Quiz Complete Summary -->
+        <div id="quizSummary" class="hidden flex-1 flex flex-col items-center justify-center text-center py-8 px-4">
+          <div class="w-16 h-16 rounded-3xl bg-stone-900 text-amber-300 dark:bg-amber-200 dark:text-stone-900 flex items-center justify-center mb-4 shadow-lg">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-stone-900 dark:text-white mb-1">Quiz Complete!</h3>
+          <p id="quizFinalScore" class="text-sm text-stone-600 dark:text-stone-300 mb-6"></p>
+          <button id="restartQuizBtn" type="button" class="px-6 py-3 rounded-2xl bg-stone-900 hover:bg-stone-800 dark:bg-amber-200 dark:text-stone-900 text-white font-semibold text-sm shadow-md transition active:scale-95">
+            Retake Quiz
+          </button>
+        </div>
+      </section>
+
+      <!-- ALL WORDS LIST VIEW -->
+      <section id="allView" class="hidden flex-1 flex flex-col">
+        <div id="allWordsList" class="space-y-3"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Application Logic & Data -->
+  <script>
+    // Complete dataset for the 8 Letter A words (ami / am root group)
+    const VOCAB_WORDS = [
+      {
+        id: 'amiable',
+        word: 'Amiable',
+        spellingNote: '',
+        rootGroup: 'ami / am',
+        meaning: 'Having a friendly, pleasant, and good-natured manner.',
+        root: 'Latin amare (to love) / amicus (friend). Related to French ami (friend).',
+        nuances: 'Used specifically to describe people (not situations or agreements).',
+        references: '',
+        examples: ['She was so amiable that everyone in the office loved working with her.'],
+        synonyms: ['Affable', 'Genial', 'Cordial', 'Warm', 'Pleasant', 'Good-natured', 'Friendly'],
+        crossRef: 'Later referenced as opposite of belligerent (Letter B) and synonym for genial (Letter G).'
+      },
+      {
+        id: 'amicable',
+        word: 'Amicable',
+        spellingNote: '',
+        rootGroup: 'ami / am',
+        meaning: 'Friendly, peaceful, and free of conflict.',
+        root: 'Latin amare (to love) / amicus (friend).',
+        nuances: 'Describes a situation, relationship, or agreement (unlike amiable, which is for people). Common phrase: "to part on amicable terms."',
+        references: 'Legal context — an "amicable settlement" means a dispute has been resolved peacefully without conflict.',
+        examples: ['The divorce was surprisingly amicable, with both parties agreeing on terms.'],
+        synonyms: ['Harmonious', 'Peaceful', 'Cooperative', 'Agreeable', 'Cordial', 'Congenial'],
+        crossRef: ''
+      },
+      {
+        id: 'amity',
+        word: 'Amity',
+        spellingNote: '',
+        rootGroup: 'ami / am',
+        meaning: 'A friendly relationship; peaceful harmony and goodwill.',
+        root: 'Latin amare (to love) / amicus (friend).',
+        nuances: 'Often used in formal or broader contexts, such as relations between nations.',
+        references: 'Cultural — Amity University shares this name.',
+        examples: ['The two nations signed a treaty to promote peace and amity.'],
+        synonyms: ['Friendship', 'Harmony', 'Goodwill', 'Camaraderie', 'Peace', 'Concord'],
+        crossRef: ''
+      },
+      {
+        id: 'amorous',
+        word: 'Amorous',
+        spellingNote: '',
+        rootGroup: 'ami / am',
+        meaning: 'Feelings or actions related to romantic or sexual love.',
+        root: 'Latin amare (to love) / Roman god of love, Amor (Cupid).',
+        nuances: 'Distinct from amity (fondness/friendliness); refers to physical or romantic expressions, gestures, glances, or relationships. Common phrase: "amorous advances."',
+        references: '',
+        examples: [
+          'The couple shared an amorous glance across the room.',
+          'She politely declined his amorous advances, explaining she wasn\'t interested.'
+        ],
+        synonyms: ['Romantic', 'Passionate', 'Loving', 'Affectionate', 'Erotic'],
+        crossRef: ''
+      },
+      {
+        id: 'amateur',
+        word: 'Amateur',
+        spellingNote: '',
+        rootGroup: 'ami / am',
+        meaning: 'Someone who engages in an activity for love/pleasure rather than pay; today, often someone inexperienced or unskilled.',
+        root: 'Latin amare (to love).',
+        nuances: 'Historically a badge of pride (professionals were looked down on); today money = talent = success shifted "amateurish" to mean clumsy/novice. Phrase: "rank amateur" (complete novice).',
+        references: 'Historical / Pop Culture — Muhammad Ali was an amateur boxer when he competed in the Olympics.',
+        examples: ['He\'s a rank amateur when it comes to cooking, but he\'s eager to learn.'],
+        synonyms: ['Novice', 'Beginner', 'Enthusiast', 'Dabbler', 'Non-professional'],
+        crossRef: ''
+      },
+      {
+        id: 'amigo',
+        word: 'Amigo',
+        spellingNote: '',
+        rootGroup: 'ami / am',
+        meaning: 'A casual term for a friend.',
+        root: 'Borrowed from Spanish amigo (from Latin amicus, friend).',
+        nuances: 'Informal; plural is amigos (as in "Adiós, amigos" — goodbye, friends).',
+        references: 'Cross-referenced during the lesson on inimical (Letter I) to recall the amicus root.',
+        examples: ['Amigo, let\'s grab a coffee after work.'],
+        synonyms: ['Friend', 'Companion', 'Pal', 'Buddy', 'Mate', 'Confidant'],
+        crossRef: ''
+      },
+      {
+        id: 'enamored',
+        word: 'Enamored',
+        spellingNote: 'Also spelled Enamoured',
+        rootGroup: 'ami / am',
+        meaning: 'Filled with love, fascination, or deep admiration.',
+        root: 'Latin amare (to love).',
+        nuances: 'Does not have to be romantic—can express pure admiration or fascination with a person, idea, or thing.',
+        references: '',
+        examples: [
+          'She was enamored with the idea of traveling the world.',
+          'He was completely enamored by her intelligence and charm.'
+        ],
+        synonyms: ['Infatuated', 'Captivated', 'Charmed', 'Smitten', 'Fond', 'Adoring'],
+        crossRef: ''
+      },
+      {
+        id: 'paramour',
+        word: 'Paramour',
+        spellingNote: '',
+        rootGroup: 'ami / am',
+        meaning: 'A lover, especially the illicit partner of a married person.',
+        root: 'Latin amare (to love).',
+        nuances: 'Commonly paired with words like "secret" or "forbidden".',
+        references: '',
+        examples: ['The scandal revealed that the politician had a secret paramour.'],
+        synonyms: ['Lover', 'Mistress', 'Sweetheart', 'Beau'],
+        crossRef: ''
+      }
+    ];
+
+    // 5-question multiple-choice nuance quiz
+    const QUIZ_QUESTIONS = [
+      {
+        category: 'Amiable vs. Amicable',
+        question: 'Which word correctly fills the blank? "The divorce was surprisingly ______, with both parties agreeing peacefully on terms."',
+        options: ['amiable', 'amicable', 'amorous', 'amateur'],
+        correctIndex: 1,
+        explanation: 'Use "amicable" to describe a situation, relationship, or agreement that is peaceful and free of conflict. "Amiable" is used specifically to describe people.'
+      },
+      {
+        category: 'Amity vs. Amorous',
+        question: 'Two nations sign a treaty to promote peace, goodwill, and friendly relations. Which word describes this?',
+        options: ['Amorous', 'Paramour', 'Amity', 'Enamored'],
+        correctIndex: 2,
+        explanation: '"Amity" refers to peaceful harmony and goodwill (especially in formal contexts like nations). "Amorous" refers to romantic or sexual love and gestures.'
+      },
+      {
+        category: 'Historical Shift',
+        question: 'Why did the meaning of "amateur" shift from a badge of pride to implying someone is unskilled?',
+        options: [
+          'It was originally a Spanish slang word for stranger',
+          'Modern culture equates money with talent and success, unlike earlier days when doing something for love was prized',
+          'It came from the legal term for settling disputes out of court',
+          'It originally referred to a forbidden romantic partner'
+        ],
+        correctIndex: 1,
+        explanation: 'Derived from Latin amare (to love), amateurs (like Olympic boxer Muhammad Ali) once pursued passions for love rather than pay, and professionals were even looked down upon. Today, amateurish often implies novice or clumsy.'
+      },
+      {
+        category: 'Enamored Usage',
+        question: 'Which statement is TRUE about the word "enamored"?',
+        options: [
+          'It can only be used for romantic relationships',
+          'It always implies a secret or forbidden affair',
+          'It does not have to be romantic—it can express fascination with an idea or thing',
+          'It is a casual Spanish term for a group of friends'
+        ],
+        correctIndex: 2,
+        explanation: '"Enamored" can describe pure admiration or fascination with a non-romantic subject, such as "She was enamored with the idea of traveling the world."'
+      },
+      {
+        category: 'Paramour Usage',
+        question: 'A news headline reads: "The scandal revealed that the politician had a secret ______." Which word fits best?',
+        options: ['amigo', 'amity', 'amicable', 'paramour'],
+        correctIndex: 3,
+        explanation: '"Paramour" refers to a lover, especially the illicit partner of a married person, and is frequently paired with words like "secret" or "forbidden".'
+      }
+    ];
+
+    // State management with localStorage persistence
+    const STORAGE_KEY = 'a2z_vocab_ami_status_v1';
+    const THEME_KEY = 'a2z_vocab_theme_v1';
+
+    let wordStatus = {}; // { [id]: 'mastered' | 'review' }
+    let filteredWords = [...VOCAB_WORDS];
+    let currentIndex = 0;
+    let isFlipped = false;
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // Load saved progress safely
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) wordStatus = JSON.parse(saved);
+    } catch (e) {
+      wordStatus = {};
+    }
+
+    function saveStatus() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(wordStatus));
+      } catch (e) {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    // Theme initialization
+    const htmlEl = document.documentElement;
+    function initTheme() {
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          htmlEl.classList.add('dark');
+        }
+      } catch (e) {}
+    }
+    initTheme();
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      try {
+        localStorage.setItem(THEME_KEY, htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      } catch (e) {}
+    });
+
+    // DOM References
+    const progressBadge = document.getElementById('progressBadge');
+    const progressBar = document.getElementById('progressBar');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+
+    const studyView = document.getElementById('studyView');
+    const quizView = document.getElementById('quizView');
+    const allView = document.getElementById('allView');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+
+    const studyEmptyState = document.getElementById('studyEmptyState');
+    const studyDeckContainer = document.getElementById('studyDeckContainer');
+    const cardCounter = document.getElementById('cardCounter');
+    const cardStatusBadge = document.getElementById('cardStatusBadge');
+    const cardWrapper = document.getElementById('cardWrapper');
+    const cardFront = document.getElementById('cardFront');
+    const cardBack = document.getElementById('cardBack');
+    const flipToBackBtn = document.getElementById('flipToBackBtn');
+    const flipToFrontTopBtn = document.getElementById('flipToFrontTopBtn');
+    const flipToFrontBottomBtn = document.getElementById('flipToFrontBottomBtn');
+    const backMeaning = document.getElementById('backMeaning');
+    const backRoot = document.getElementById('backRoot');
+    const backNuances = document.getElementById('backNuances');
+    const backRefBox = document.getElementById('backRefBox');
+    const backReferences = document.getElementById('backReferences');
+    const backExamples = document.getElementById('backExamples');
+    const backSynonyms = document.getElementById('backSynonyms');
+    const backCrossBox = document.getElementById('backCrossBox');
+    const backCrossRef = document.getElementById('backCrossRef');
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const reviewBtn = document.getElementById('reviewBtn');
+    const masteredBtn = document.getElementById('masteredBtn');
+    const pronounceBtn = document.getElementById('pronounceBtn');
+    const backPronounceBtn = document.getElementById('backPronounceBtn');
+    const allWordsList = document.getElementById('allWordsList');
+
+    // Update overall progress bar & badge
+    function updateProgressUI() {
+      const masteredCount = VOCAB_WORDS.filter(w => wordStatus[w.id] === 'mastered').length;
+      const total = VOCAB_WORDS.length;
+      progressBadge.textContent = `${masteredCount} / ${total} Mastered`;
+      progressBar.style.width = `${Math.round((masteredCount / total) * 100)}%`;
+    }
+
+    // Speech synthesis helper
+    function speakWord(text) {
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'en-US';
+          utterance.rate = 0.92;
+          window.speechSynthesis.speak(utterance);
+        } catch (e) {
+          // Ignore speech synthesis errors in restricted contexts
+        }
+      }
+    }
+
+    // Toggle between front and back face cleanly
+    function setCardFlipped(nextFlipped) {
+      isFlipped = nextFlipped;
+      if (isFlipped) {
+        cardFront.classList.add('hidden');
+        cardBack.classList.remove('hidden');
+        // Restart subtle fade animation
+        cardBack.classList.remove('card-animate-in');
+        void cardBack.offsetWidth;
+        cardBack.classList.add('card-animate-in');
+        cardWrapper.scrollTop = 0;
+      } else {
+        cardBack.classList.add('hidden');
+        cardFront.classList.remove('hidden');
+        cardFront.classList.remove('card-animate-in');
+        void cardFront.offsetWidth;
+        cardFront.classList.add('card-animate-in');
+        cardWrapper.scrollTop = 0;
+      }
+    }
+
+    // Render active study card
+    function renderCard() {
+      if (filteredWords.length === 0) {
+        studyEmptyState.classList.remove('hidden');
+        studyDeckContainer.classList.add('hidden');
+        return;
+      }
+
+      studyEmptyState.classList.add('hidden');
+      studyDeckContainer.classList.remove('hidden');
+
+      if (currentIndex >= filteredWords.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = filteredWords.length - 1;
+
+      const item = filteredWords[currentIndex];
+
+      // Always reset to front face when switching cards
+      setCardFlipped(false);
+
+      cardCounter.textContent = `${currentIndex + 1} of ${filteredWords.length}`;
+
+      // Status pill
+      const status = wordStatus[item.id];
+      if (status === 'mastered') {
+        cardStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300';
+        cardStatusBadge.textContent = 'Mastered';
+        cardStatusBadge.classList.remove('hidden');
+      } else if (status === 'review') {
+        cardStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300';
+        cardStatusBadge.textContent = 'Review Later';
+        cardStatusBadge.classList.remove('hidden');
+      } else {
+        cardStatusBadge.classList.add('hidden');
+      }
+
+      // Front face
+      frontWord.textContent = item.word;
+      if (item.spellingNote) {
+        frontSpellingNote.textContent = item.spellingNote;
+        frontSpellingNote.classList.remove('hidden');
+      } else {
+        frontSpellingNote.classList.add('hidden');
+      }
+
+      // Back face
+      backWord.textContent = item.word;
+      backMeaning.textContent = item.meaning;
+      backRoot.textContent = item.root;
+      backNuances.textContent = item.nuances;
+
+      if (item.references) {
+        backReferences.textContent = item.references;
+        backRefBox.classList.remove('hidden');
+      } else {
+        backRefBox.classList.add('hidden');
+      }
+
+      backExamples.innerHTML = item.examples
+        .map(ex => `<li>"${ex}"</li>`)
+        .join('');
+
+      backSynonyms.innerHTML = item.synonyms
+        .map(syn => `<span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/15 text-amber-50 border border-white/20 backdrop-blur-sm">${syn}</span>`)
+        .join('');
+
+      if (item.crossRef) {
+        backCrossRef.textContent = item.crossRef;
+        backCrossBox.classList.remove('hidden');
+      } else {
+        backCrossBox.classList.add('hidden');
+      }
+
+      prevBtn.disabled = filteredWords.length <= 1;
+      nextBtn.disabled = filteredWords.length <= 1;
+    }
+
+    // Flip toggle on entire card click
+    cardWrapper.addEventListener('click', () => {
+      if (filteredWords.length === 0) return;
+      setCardFlipped(!isFlipped);
+    });
+
+    // Explicit flip buttons
+    flipToBackBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setCardFlipped(true);
+    });
+    flipToFrontTopBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setCardFlipped(false);
+    });
+    flipToFrontBottomBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setCardFlipped(false);
+    });
+
+    // Pronunciation buttons
+    pronounceBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (filteredWords[currentIndex]) speakWord(filteredWords[currentIndex].word);
+    });
+    backPronounceBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (filteredWords[currentIndex]) speakWord(filteredWords[currentIndex].word);
+    });
+
+    // Mark as Review Later / Mastered
+    reviewBtn.addEventListener('click', () => {
+      const item = filteredWords[currentIndex];
+      if (!item) return;
+      wordStatus[item.id] = 'review';
+      saveStatus();
+      updateProgressUI();
+      renderCard();
+      renderAllWords();
+    });
+
+    masteredBtn.addEventListener('click', () => {
+      const item = filteredWords[currentIndex];
+      if (!item) return;
+      wordStatus[item.id] = 'mastered';
+      saveStatus();
+      updateProgressUI();
+      renderCard();
+      renderAllWords();
+    });
+
+    // Card navigation
+    function goPrev() {
+      if (filteredWords.length <= 1) return;
+      currentIndex = (currentIndex - 1 + filteredWords.length) % filteredWords.length;
+      renderCard();
+    }
+
+    function goNext() {
+      if (filteredWords.length <= 1) return;
+      currentIndex = (currentIndex + 1) % filteredWords.length;
+      renderCard();
+    }
+
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+    // Keyboard arrow support
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement === searchInput) return;
+      if (!studyView.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') goNext();
+        else if (e.key === 'ArrowLeft') goPrev();
+        else if (e.key === ' ') {
+          e.preventDefault();
+          setCardFlipped(!isFlipped);
+        }
+      }
+    });
+
+    // Render All Words expanded list with all details immediately visible
+    function renderAllWords() {
+      if (filteredWords.length === 0) {
+        allWordsList.innerHTML = `<p class="text-center text-sm text-stone-500 py-10">No words match your search.</p>`;
+        return;
+      }
+
+      allWordsList.innerHTML = filteredWords.map((item, idx) => {
+        const status = wordStatus[item.id];
+        let badge = '';
+        if (status === 'mastered') {
+          badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">Mastered</span>`;
+        } else if (status === 'review') {
+          badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30">Review</span>`;
+        }
+
+        const refsHtml = item.references
+          ? `<div class="glass-panel p-2.5 rounded-xl">
+               <p class="text-[10px] font-bold uppercase tracking-wider text-sky-200 mb-0.5">Reference</p>
+               <p class="text-amber-50/90">${item.references}</p>
+             </div>`
+          : '';
+
+        const crossHtml = item.crossRef
+          ? `<div class="glass-panel p-2.5 rounded-xl">
+               <p class="text-[10px] font-bold uppercase tracking-wider text-rose-200 mb-0.5">Antonyms & Cross-References</p>
+               <p class="text-amber-50/90">${item.crossRef}</p>
+             </div>`
+          : '';
+
+        const examplesHtml = item.examples.map(ex => `<li>"${ex}"</li>`).join('');
+        const synonymsHtml = item.synonyms
+          .map(syn => `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/15 text-amber-50 border border-white/20">${syn}</span>`)
+          .join('');
+
+        return `
+          <div data-index="${idx}" class="word-list-item p-4 rounded-[24px] luxury-card-alt text-white border border-white/15 shadow-lg space-y-2.5 text-xs leading-relaxed">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+              <div>
+                <h3 class="text-base font-bold text-white">${item.word}</h3>
+                ${item.spellingNote ? `<p class="text-[10px] text-amber-100/70">${item.spellingNote}</p>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${badge}
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/15 text-amber-100 border border-white/20">${item.rootGroup}</span>
+              </div>
+            </div>
+            <div class="glass-panel p-2.5 rounded-xl">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-0.5">Meaning</p>
+              <p class="text-white font-medium">${item.meaning}</p>
+            </div>
+            <div class="glass-panel p-2.5 rounded-xl">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-orange-300 mb-0.5">Root / Derived From</p>
+              <p class="text-amber-50/90">${item.root}</p>
+            </div>
+            <div class="glass-panel p-2.5 rounded-xl">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amber-200 mb-0.5">Nuances & Usage</p>
+              <p class="text-amber-50/90">${item.nuances}</p>
+            </div>
+            ${refsHtml}
+            <div class="p-2.5 rounded-xl bg-black/35 border border-white/10">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amber-200/70 mb-1">Example(s)</p>
+              <ul class="space-y-1 text-amber-50/90 italic">${examplesHtml}</ul>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1">Synonyms</p>
+              <div class="flex flex-wrap gap-1.5">${synonymsHtml}</div>
+            </div>
+            ${crossHtml}
+            <button type="button" class="open-study-btn w-full py-2.5 rounded-full bg-white text-stone-900 hover:bg-amber-50 font-bold text-[11px] transition active:scale-95 shadow-sm">
+              Open in Study Mode
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.open-study-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const parent = e.currentTarget.closest('.word-list-item');
+          currentIndex = Number(parent.dataset.index);
+          switchTab('study');
+          renderCard();
+        });
+      });
+    }
+
+    // Search filtering
+    function applySearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearch.classList.toggle('hidden', q.length === 0);
+
+      if (!q) {
+        filteredWords = [...VOCAB_WORDS];
+      } else {
+        filteredWords = VOCAB_WORDS.filter(item =>
+          item.word.toLowerCase().includes(q) ||
+          item.rootGroup.toLowerCase().includes(q) ||
+          item.root.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q) ||
+          item.synonyms.some(s => s.toLowerCase().includes(q))
+        );
+      }
+
+      currentIndex = 0;
+      renderCard();
+      renderAllWords();
+    }
+
+    searchInput.addEventListener('input', applySearch);
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      applySearch();
+      searchInput.focus();
+    });
+
+    // Tab switching
+    function switchTab(tabName) {
+      studyView.classList.toggle('hidden', tabName !== 'study');
+      quizView.classList.toggle('hidden', tabName !== 'quiz');
+      allView.classList.toggle('hidden', tabName !== 'all');
+
+      tabBtns.forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition-all duration-200 bg-stone-900 text-amber-50 dark:bg-amber-100 dark:text-stone-900 shadow-sm'
+          : 'tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition-all duration-200 text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100';
+      });
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Quick Quiz Logic
+    const quizContainer = document.getElementById('quizContainer');
+    const quizSummary = document.getElementById('quizSummary');
+    const quizProgress = document.getElementById('quizProgress');
+    const quizScoreBadge = document.getElementById('quizScoreBadge');
+    const quizCategory = document.getElementById('quizCategory');
+    const quizQuestion = document.getElementById('quizQuestion');
+    const quizOptions = document.getElementById('quizOptions');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const quizNextBtn = document.getElementById('quizNextBtn');
+    const quizFinalScore = document.getElementById('quizFinalScore');
+    const restartQuizBtn = document.getElementById('restartQuizBtn');
+
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[quizIndex];
+      quizAnswered = false;
+      quizContainer.classList.remove('hidden');
+      quizSummary.classList.add('hidden');
+
+      quizProgress.textContent = `Question ${quizIndex + 1} of ${QUIZ_QUESTIONS.length}`;
+      quizScoreBadge.textContent = `Score: ${quizScore}`;
+      quizCategory.textContent = q.category;
+      quizQuestion.textContent = q.question;
+      quizFeedback.classList.add('hidden');
+      quizNextBtn.classList.add('hidden');
+
+      quizOptions.innerHTML = q.options.map((opt, idx) => `
+        <button data-opt="${idx}" type="button" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-2xl border border-white/15 bg-white/10 hover:bg-white/20 text-sm font-medium text-white transition active:scale-[0.99] backdrop-blur-sm">
+          ${opt}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleQuizAnswer(Number(btn.dataset.opt)));
+      });
+    }
+
+    function handleQuizAnswer(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = QUIZ_QUESTIONS[quizIndex];
+      const isCorrect = selectedIdx === q.correctIndex;
+      if (isCorrect) quizScore++;
+
+      quizScoreBadge.textContent = `Score: ${quizScore}`;
+
+      document.querySelectorAll('.quiz-opt-btn').forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+          btn.className = 'quiz-opt-btn w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-400 bg-emerald-500/25 text-sm font-semibold text-emerald-100';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'quiz-opt-btn w-full text-left px-4 py-3 rounded-2xl border-2 border-rose-400 bg-rose-500/25 text-sm font-semibold text-rose-100';
+        } else {
+          btn.className = 'quiz-opt-btn w-full text-left px-4 py-3 rounded-2xl border border-white/10 bg-white/5 text-sm text-white/40';
+        }
+      });
+
+      quizFeedback.className = isCorrect
+        ? 'mt-4 p-3.5 rounded-2xl text-xs leading-relaxed border border-emerald-400/40 bg-emerald-500/15 text-emerald-100'
+        : 'mt-4 p-3.5 rounded-2xl text-xs leading-relaxed border border-rose-400/40 bg-rose-500/15 text-rose-100';
+      quizFeedback.innerHTML = `<strong class="block mb-1">${isCorrect ? 'Correct!' : 'Not quite!'}</strong>${q.explanation}`;
+      quizFeedback.classList.remove('hidden');
+
+      quizNextBtn.textContent = quizIndex < QUIZ_QUESTIONS.length - 1 ? 'Next Question' : 'See Results';
+      quizNextBtn.classList.remove('hidden');
+    }
+
+    quizNextBtn.addEventListener('click', () => {
+      if (quizIndex < QUIZ_QUESTIONS.length - 1) {
+        quizIndex++;
+        renderQuizQuestion();
+      } else {
+        quizContainer.classList.add('hidden');
+        quizSummary.classList.remove('hidden');
+        quizFinalScore.textContent = `You scored ${quizScore} out of ${QUIZ_QUESTIONS.length} on the 'ami / am' nuance quiz.`;
+      }
+    });
+
+    restartQuizBtn.addEventListener('click', () => {
+      quizIndex = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+    });
+
+    // Initial render
+    updateProgressUI();
+    renderCard();
+    renderAllWords();
+    renderQuizQuestion();
+  </script>
+</body>
+</html>
